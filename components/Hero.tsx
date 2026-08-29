@@ -272,7 +272,7 @@ backgroundImage: `url('${image}')`,
     </div>
   </div>
 
-  <div className="absolute bottom-[-88px] left-0 right-0 z-20">
+ <div className="relative z-20 -mt-20 md:absolute md:bottom-[-88px] md:left-0 md:right-0 md:mt-0">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
       <div className="grid gap-4 md:grid-cols-3">
         {stats.map((stat, index) => {
