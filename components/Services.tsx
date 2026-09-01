@@ -5,55 +5,81 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  Building2,
   Calculator,
-  FileSpreadsheet,
-  Layers3,
   Ruler,
+  ScanLine,
+  Sun,
 } from "lucide-react";
 
 const services = [
   {
     number: "01",
-    title: "Quantity Takeoffs",
+    title: "2D & 3D CAD Drafting",
     description:
-      "Detailed material quantities extracted from project drawings and specifications to give you a clear understanding of what your project requires.",
+      "Professional 2D and 3D CAD drafting for accurate architectural and construction documentation.",
+    features: [
+      "Floor Plans",
+      "Elevations",
+      "Sections",
+      "As-Built Drawings",
+      "Construction Drawings",
+      "CAD Conversion",
+      "3D Models",
+    ],
     icon: Ruler,
     tag: "Most Requested",
-    image: "/quantity-takeoff.jpg",
+    image: "/cad-drafting.jpeg",
     featured: true,
   },
   {
     number: "02",
-    title: "Cost Estimating",
+    title: "Construction Estimation",
     description:
-      "Structured construction estimates that help you understand project costs before committing resources.",
+      "Detailed construction estimating and takeoff support for residential, commercial, and trade-specific projects.",
+    features: [
+      "Quantity Takeoffs",
+      "Material Takeoffs",
+      "Cost Estimating",
+      "Bid Estimates",
+      "Residential Estimating",
+      "Commercial Estimating",
+      "Trade Estimates",
+    ],
     icon: Calculator,
-    image: "/cost-estimating.jpg",
+    image: "/construction-estimation.jpg",
   },
   {
     number: "03",
-    title: "Material Takeoffs",
+    title: "Solar Design & Drafting",
     description:
-      "Organized material quantities prepared for accurate purchasing, planning, and bidding.",
-    icon: Layers3,
-    image: "/material-takeoffs.jpg",
+      "Professional solar drafting and design support for accurate project documentation and PV plan sets.",
+    features: [
+      "PV Permit Plans",
+      "Solar Layouts",
+      "Single-Line Diagrams",
+      "Site Plans",
+      "Roof Plans",
+      "Electrical Plans",
+    ],
+    icon: Sun,
+    image: "/solar-design.jpeg",
   },
   {
     number: "04",
-    title: "Bid Preparation",
+    title: "Matterport to AutoCAD",
     description:
-      "Clear estimating documentation designed to help contractors prepare competitive and confident bids.",
-    icon: FileSpreadsheet,
-    image: "/bid-preparation.jpg",
-  },
-  {
-    number: "05",
-    title: "Commercial Estimating",
-    description:
-      "Scalable estimating support for commercial projects with detailed scope and quantity analysis.",
-    icon: Building2,
-    image: "/commercial-estimating.jpg",
+      "Convert Matterport scans into accurate, organized, and professionally drafted AutoCAD documentation.",
+    features: [
+      "2D CAD Floor Plans",
+      "Existing Conditions",
+      "As-Built Drawings",
+      "Elevations",
+      "Sections",
+      "DWG Conversion",
+    ],
+    icon: ScanLine,
+    tag: "Specialized Service",
+    image: "/matterport-to-autocad.jpeg",
   },
 ];
 
@@ -89,7 +115,7 @@ export default function Services() {
             <span className="h-[2px] w-8 bg-[#F5C63B]" />
 
             <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#071A2B] sm:text-[11px]">
-              Estimating Solutions — Scheduling — Cost Management
+              CAD Drafting — Estimation — Solar — Matterport
             </span>
 
             <span className="h-[2px] w-8 bg-[#F5C63B]" />
@@ -102,9 +128,9 @@ export default function Services() {
             transition={{ duration: 0.7, delay: 0.05 }}
             className="text-4xl font-black leading-[1.02] tracking-[-0.055em] text-[#071A2B] sm:text-5xl lg:text-6xl"
           >
-            Built for Contractors,
+            Technical Production Support
             <br />
-            Developers & Home Builders
+            for the Built Environment
           </motion.h2>
 
           <motion.p
@@ -114,10 +140,10 @@ export default function Services() {
             transition={{ duration: 0.7, delay: 0.12 }}
             className="mx-auto mt-6 max-w-3xl text-[15px] leading-7 text-slate-500 sm:text-[17px] sm:leading-8"
           >
-            ScopeVolt is here to solve the critical estimating challenges
-            faced by contractors, developers, and builders. Our approach
-            combines detailed quantity takeoffs with accurate estimating
-            solutions to help you win more profitable bids.
+            From CAD drafting and construction estimating to solar plan sets
+            and Matterport conversions, ScopeVolt provides accurate and
+            reliable production support for architects, contractors,
+            engineers, developers, and solar professionals.
           </motion.p>
 
           {/* Special Offer */}
@@ -144,20 +170,17 @@ export default function Services() {
 
         {/* Services Grid */}
         <div className="mt-14 grid gap-4 sm:mt-16 lg:mt-20 lg:grid-cols-12">
-          {/* Quantity Takeoffs */}
+          {/* 2D & 3D CAD Drafting */}
           <ServiceCard service={services[0]} featured />
 
-          {/* Cost Estimating */}
+          {/* Construction Estimation */}
           <ServiceCard service={services[1]} />
 
-          {/* Material Takeoffs */}
+          {/* Solar Design & Drafting */}
           <ServiceCard service={services[2]} small />
 
-          {/* Bid Preparation */}
+          {/* Matterport to AutoCAD */}
           <ServiceCard service={services[3]} small />
-
-          {/* Commercial Estimating */}
-          <ServiceCard service={services[4]} small />
         </div>
 
         {/* CTA */}
@@ -198,6 +221,7 @@ function ServiceCard({
   /* =========================
      FEATURED CARD
   ========================= */
+
   if (featured) {
     return (
       <motion.div
@@ -206,7 +230,7 @@ function ServiceCard({
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.7 }}
         whileHover={{ y: -5 }}
-        className="group relative min-h-[390px] overflow-hidden rounded-[2rem] bg-[#071A2B] lg:col-span-7"
+        className="group relative min-h-[440px] overflow-hidden rounded-[2rem] bg-[#071A2B] lg:col-span-7"
       >
         {/* Image */}
         <div className="absolute inset-0">
@@ -220,7 +244,7 @@ function ServiceCard({
           />
 
           {/* Dark Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071A2B] via-[#071A2B]/85 to-[#071A2B]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071A2B] via-[#071A2B]/90 to-[#071A2B]/30" />
 
           {/* Extra Overlay */}
           <div className="absolute inset-0 bg-[#071A2B]/20" />
@@ -236,7 +260,7 @@ function ServiceCard({
           ))}
         </div>
 
-        <div className="relative z-10 flex min-h-[390px] flex-col p-7 text-white sm:p-9">
+        <div className="relative z-10 flex min-h-[440px] flex-col p-7 text-white sm:p-9">
           {/* Top */}
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
@@ -244,9 +268,11 @@ function ServiceCard({
                 {service.number}
               </span>
 
-              <span className="rounded-md bg-[#F5C63B] px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.12em] text-[#071A2B]">
-                {service.tag}
-              </span>
+              {service.tag && (
+                <span className="rounded-md bg-[#F5C63B] px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.12em] text-[#071A2B]">
+                  {service.tag}
+                </span>
+              )}
             </div>
 
             <div className="hidden h-12 w-12 items-center justify-center rounded-xl bg-white/10 backdrop-blur-sm sm:flex">
@@ -255,16 +281,28 @@ function ServiceCard({
           </div>
 
           {/* Content */}
-          <div className="mt-auto max-w-[340px]">
+          <div className="mt-auto max-w-[520px]">
             <div className="mb-4 h-[2px] w-10 bg-[#F5C63B]" />
 
             <h3 className="text-3xl font-black tracking-[-0.04em] sm:text-4xl">
               {service.title}
             </h3>
 
-            <p className="mt-4 text-sm leading-6 text-white/70 sm:text-[15px]">
+            <p className="mt-4 max-w-[480px] text-sm leading-6 text-white/70 sm:text-[15px]">
               {service.description}
             </p>
+
+            {/* Features */}
+            <div className="mt-5 flex max-w-[520px] flex-wrap gap-2">
+              {service.features.map((feature) => (
+                <span
+                  key={feature}
+                  className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur-sm"
+                >
+                  {feature}
+                </span>
+              ))}
+            </div>
 
             <div className="mt-6 flex items-center gap-3 text-sm font-bold">
               <span>Explore Service</span>
@@ -282,6 +320,7 @@ function ServiceCard({
   /* =========================
      NORMAL CARDS
   ========================= */
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 35 }}
@@ -291,14 +330,14 @@ function ServiceCard({
       whileHover={{ y: -5 }}
       className={`group relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_15px_45px_rgba(7,26,43,0.05)] transition-all duration-500 hover:border-[#F5C63B]/50 hover:shadow-[0_25px_65px_rgba(7,26,43,0.1)] ${
         small
-          ? "min-h-[330px] lg:col-span-4"
-          : "min-h-[390px] lg:col-span-5"
+          ? "min-h-[400px] lg:col-span-6"
+          : "min-h-[440px] lg:col-span-5"
       }`}
     >
       {/* Image */}
       <div
         className={`absolute right-0 top-0 overflow-hidden ${
-          small ? "h-full w-[58%]" : "h-[52%] w-full"
+          small ? "h-full w-[48%]" : "h-[45%] w-full"
         }`}
       >
         <Image
@@ -313,8 +352,8 @@ function ServiceCard({
         <div
           className={`absolute inset-0 ${
             small
-              ? "bg-gradient-to-r from-white via-white/80 to-transparent"
-              : "bg-gradient-to-t from-white via-white/20 to-transparent"
+              ? "bg-gradient-to-r from-white via-white/90 to-transparent"
+              : "bg-gradient-to-t from-white via-white/30 to-transparent"
           }`}
         />
       </div>
@@ -326,6 +365,15 @@ function ServiceCard({
         </span>
       </div>
 
+      {/* Tag */}
+      {service.tag && (
+        <div className="absolute left-16 top-6 z-10">
+          <span className="rounded-md bg-[#F5C63B]/15 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.1em] text-[#071A2B]">
+            {service.tag}
+          </span>
+        </div>
+      )}
+
       {/* Icon */}
       <div className="absolute right-6 top-6 z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5C63B] text-[#071A2B] shadow-lg shadow-[#F5C63B]/20 transition-transform duration-300 group-hover:rotate-3">
         <Icon size={21} strokeWidth={1.8} />
@@ -334,7 +382,7 @@ function ServiceCard({
       {/* Content */}
       <div
         className={`relative z-10 flex h-full flex-col p-6 sm:p-7 ${
-          small ? "max-w-[62%] sm:max-w-[60%]" : "pt-[55%]"
+          small ? "max-w-[70%] sm:max-w-[68%]" : "pt-[48%]"
         }`}
       >
         <div className="mt-auto">
@@ -344,9 +392,21 @@ function ServiceCard({
             {service.title}
           </h3>
 
-          <p className="mt-3 text-sm leading-6 text-slate-500">
+          <p className="mt-3 max-w-lg text-sm leading-6 text-slate-500">
             {service.description}
           </p>
+
+          {/* Features */}
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {service.features.map((feature) => (
+              <span
+                key={feature}
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-semibold text-slate-600"
+              >
+                {feature}
+              </span>
+            ))}
+          </div>
 
           <div className="mt-5 flex items-center gap-3 text-sm font-bold text-[#071A2B]">
             <span>Learn More</span>

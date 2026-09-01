@@ -1,103 +1,15 @@
 "use client";
-
+import Image from "next/image";
 import { motion } from "motion/react";
-import {
-SiAutodesk,
-SiSketchup,
-} from "react-icons/si";
 
 const trustItems = [
-{
-icon: SiAutodesk,
-text: "AutoCAD",
-color: "#0696D7",
-},
-{
-icon: SiAutodesk,
-text: "Revit",
-color: "#186B9C",
-},
-{
-icon: SiSketchup,
-text: "SketchUp",
-color: "#005F9E",
-},
-{
-text: "Bluebeam Revu",
-initials: "BR",
-},
-{
-text: "PlanSwift",
-initials: "PS",
-},
-{
-text: "On-Screen Takeoff",
-initials: "OST",
-},
-{
-text: "FastDUCT",
-initials: "FD",
-},
-{
-text: "Xactimate",
-initials: "XA",
-},
-{
-text: "RSMeans",
-initials: "RM",
-},
-{
-text: "Craftsman",
-initials: "CR",
-},
-{
-text: "Lumion",
-initials: "LU",
-},
-{
-text: "V-Ray",
-initials: "VR",
-},
-{
-text: "3ds Max",
-initials: "3D",
-},
-{
-text: "Primavera P6",
-initials: "P6",
-},
-{
-text: "MS Project",
-initials: "MS",
-},
+{ text: "AutoCAD", image: "/software/autocad.png" },
+{ text: "Revit", image: "/software/revit.png" },
+{ text: "SketchUp", image: "/software/sketchup.png" },
+{ text: "Bluebeam Revu", image: "/software/bluebeam.png" },
+{ text: "PlanSwift", image: "/software/planswift.png" },
+{ text: "Lumion", image: "/software/lumion.png" },
 ];
-
-function SoftwareIcon({
-icon: Icon,
-initials,
-color,
-}: {
-icon?: React.ComponentType<{ size?: number }>;
-initials?: string;
-color?: string;
-}) {
-if (Icon) {
-return (
-<span
-className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-50"
-style={{ color }}
->
-<Icon size={18} />
-</span>
-);
-}
-
-return (
-<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F5C63B]/15 text-[9px] font-black text-[#F5C63B]">
-{initials}
-</span>
-);
-}
 
 export default function TrustBar() {
 return (
@@ -110,7 +22,6 @@ Why ScopeVolt
 
       <div className="mt-1 flex items-center gap-1.5">
         <span className="h-1.5 w-1.5 rounded-full bg-[#F5C63B]" />
-
         <span className="text-sm font-bold text-[#071A2B]">
           Built for better bids
         </span>
@@ -123,9 +34,7 @@ Why ScopeVolt
       <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-12 bg-gradient-to-l from-white to-transparent" />
 
       <motion.div
-        animate={{
-          x: ["0%", "-50%"],
-        }}
+        animate={{ x: ["0%", "-50%"] }}
         transition={{
           duration: 38,
           repeat: Infinity,
@@ -133,30 +42,53 @@ Why ScopeVolt
         }}
         className="flex w-max items-center"
       >
-        {[0, 1].map((set) => (
-          <div key={set} className="flex items-center">
-            {trustItems.map((item, index) => (
-              <div
-                key={`${set}-${index}`}
-                className="flex items-center"
-              >
-                <div className="flex items-center gap-3 px-6">
-                  <SoftwareIcon
-                    icon={item.icon}
-                    initials={item.initials}
-                    color={item.color}
+        <div className="flex items-center">
+          {trustItems.map((item, index) => (
+            <div key={index} className="flex items-center">
+              <div className="flex items-center gap-3 px-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-1.5">
+                  <Image
+                    src={item.image}
+                    alt={`${item.text} logo`}
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-contain"
                   />
+                </span>
 
-                  <span className="whitespace-nowrap text-xs font-semibold text-[#071A2B]/80">
-                    {item.text}
-                  </span>
-                </div>
-
-                <span className="h-1 w-1 shrink-0 rounded-full bg-[#F5C63B]/60" />
+                <span className="whitespace-nowrap text-xs font-semibold text-[#071A2B]/80">
+                  {item.text}
+                </span>
               </div>
-            ))}
-          </div>
-        ))}
+
+              <span className="h-1 w-1 shrink-0 rounded-full bg-[#F5C63B]/60" />
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center">
+          {trustItems.map((item, index) => (
+            <div key={index + 100} className="flex items-center">
+              <div className="flex items-center gap-3 px-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-1.5">
+                  <Image
+                    src={item.image}
+                    alt={`${item.text} logo`}
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+
+                <span className="whitespace-nowrap text-xs font-semibold text-[#071A2B]/80">
+                  {item.text}
+                </span>
+              </div>
+
+              <span className="h-1 w-1 shrink-0 rounded-full bg-[#F5C63B]/60" />
+            </div>
+          ))}
+        </div>
       </motion.div>
     </div>
   </div>
@@ -173,7 +105,6 @@ Why ScopeVolt
     </div>
   </div>
 </section>
-
 
 );
 }

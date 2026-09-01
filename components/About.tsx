@@ -42,11 +42,15 @@ const capabilities = [
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-32">
+    <section
+      id="about"
+      className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-32"
+    >
       <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-[#F5C63B]/10 blur-[120px]" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          {/* LEFT - VIDEO CARD */}
           <motion.div
             initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -56,17 +60,24 @@ export default function About() {
           >
             <div className="relative overflow-hidden rounded-[2rem] bg-[#071A2B] p-3 shadow-[0_30px_80px_rgba(7,26,43,0.15)] sm:rounded-[2.5rem]">
               <div className="relative aspect-[1.05] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0B2238] sm:rounded-[2rem]">
-                <div
-                  className="absolute inset-0 opacity-[0.07]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)",
-                    backgroundSize: "42px 42px",
-                  }}
+                {/* ABOUT VIDEO */}
+                <video
+                  className="absolute inset-0 h-full w-full object-cover"
+                  src="/about-video.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
                 />
 
-                <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#F5C63B]/15 blur-3xl" />
+                {/* Dark overlay for readability */}
+                <div className="absolute inset-0 bg-[#071A2B]/25" />
 
+                {/* Top gradient */}
+                <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#071A2B]/70 to-transparent" />
+
+                {/* ScopeVolt label */}
                 <div className="absolute left-6 top-6 z-10 flex items-center gap-3 sm:left-8 sm:top-8">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5C63B]">
                     <FileCheck2
@@ -77,70 +88,36 @@ export default function About() {
                   </div>
 
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/60">
                       ScopeVolt
                     </p>
+
                     <p className="text-xs font-semibold text-white">
-                      Estimating Analysis
+                      Estimating & Design Solutions
                     </p>
                   </div>
                 </div>
 
-                <div className="absolute inset-x-8 bottom-10 top-28 sm:inset-x-12 sm:bottom-14 sm:top-32">
-                  <div className="absolute inset-0 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-3 sm:p-5">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <div className="flex gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#F5C63B]" />
-                        <span className="h-2 w-2 rounded-full bg-white/20" />
-                        <span className="h-2 w-2 rounded-full bg-white/20" />
-                      </div>
-
-                      <span className="text-[8px] font-bold uppercase tracking-[0.18em] text-white/30">
-                        Project Takeoff
-                      </span>
-                    </div>
-
-                    <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-                      <div className="h-20 rounded-lg border border-white/10 bg-white/[0.04] sm:h-24" />
-                      <div className="col-span-2 h-20 rounded-lg border border-[#F5C63B]/30 bg-[#F5C63B]/5 sm:h-24" />
-                    </div>
-
-                    <div className="mt-3 h-16 rounded-lg border border-white/10 bg-white/[0.03] sm:h-20" />
-
-                    <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
-                      <div className="h-24 rounded-lg border border-white/10 bg-white/[0.03] sm:h-28" />
-                      <div className="h-24 rounded-lg border border-white/10 bg-white/[0.03] sm:h-28" />
-                    </div>
-
-                    <motion.div
-                      animate={{ x: ["-10%", "110%"] }}
-                      transition={{
-                        duration: 3.5,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      className="absolute left-0 top-[42%] h-px w-1/3 bg-[#F5C63B] shadow-[0_0_15px_rgba(245,198,59,0.8)]"
-                    />
-                  </div>
-                </div>
-
-                <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between border-t border-white/10 pt-4 sm:bottom-7 sm:left-8 sm:right-8">
+                {/* Bottom status */}
+                <div className="absolute bottom-5 left-6 right-6 z-10 flex items-center justify-between border-t border-white/20 pt-4 sm:bottom-7 sm:left-8 sm:right-8">
                   <div>
-                    <p className="text-[8px] uppercase tracking-[0.18em] text-white/30">
+                    <p className="text-[8px] uppercase tracking-[0.18em] text-white/50">
                       Project Status
                     </p>
+
                     <p className="mt-1 text-sm font-bold text-white">
                       Ready for Review
                     </p>
                   </div>
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5C63B]/15">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5C63B]/20 backdrop-blur-sm">
                     <Check size={16} className="text-[#F5C63B]" />
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Floating Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -157,6 +134,7 @@ export default function About() {
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
                     Every detail
                   </p>
+
                   <p className="mt-0.5 text-sm font-extrabold text-[#071A2B]">
                     Accounted for
                   </p>
@@ -165,6 +143,7 @@ export default function About() {
             </motion.div>
           </motion.div>
 
+          {/* RIGHT - ABOUT CONTENT */}
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             whileInView={{ opacity: 1, x: 0 }}

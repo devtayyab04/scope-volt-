@@ -39,7 +39,7 @@ description: "Professional estimating expertise",
 },
 ];
 
-const typeText = "Precision That Powers Every Project.";
+const typeText = "CAD Drafting, Estimation & Solar Design — Built for Construction Teams";
 
 const fadeUp = {
 hidden: {
@@ -160,7 +160,7 @@ backgroundImage: `url('${image}')`,
           <span className="h-[2px] w-10 bg-[#F5C63B]" />
 
           <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5C63B] sm:text-[11px]">
-            Estimation • Solar • Architecture • CAD
+            CAD Drafting • Estimation  • Solar  • Matterport
           </span>
         </motion.div>
 
@@ -172,8 +172,7 @@ backgroundImage: `url('${image}')`,
             delay: 0.25,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="min-h-[2.82em] max-w-4xl text-[clamp(2.8rem,5.8vw,5.7rem)] font-black leading-[0.94] tracking-[-0.06em] text-white sm:min-h-[1.88em] lg:min-h-[1.88em]"
-        >
+className="min-h-[2.82em] max-w-4xl text-[clamp(2.3rem,4.8vw,4.7rem)] font-black leading-[0.94] tracking-[-0.06em] text-white sm:min-h-[1.88em] lg:min-h-[1.88em]"        >
           {typedText}
           <motion.span
             animate={{ opacity: [1, 0, 1] }}
@@ -195,9 +194,7 @@ backgroundImage: `url('${image}')`,
           }}
           className="mt-7 max-w-2xl text-[15px] leading-7 text-white/70 sm:text-[17px] sm:leading-8"
         >
-          Accurate construction estimating, quantity takeoffs, solar
-          design, architectural plans, and CAD solutions built to help
-          you control costs and move projects forward with confidence.
+          Professional 2D & 3D CAD drafting, construction estimating, solar design, and Matterport-to-AutoCAD floor plans for contractors, architects, engineers, developers, and property professionals.
         </motion.p>
 
         <motion.div
@@ -251,21 +248,21 @@ backgroundImage: `url('${image}')`,
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F5C63B]/15">
               <Check size={11} className="text-[#F5C63B]" />
             </span>
-            Detailed takeoffs
+           2D & 3D CAD Drafting
           </span>
 
           <span className="flex items-center gap-2">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F5C63B]/15">
               <Check size={11} className="text-[#F5C63B]" />
             </span>
-            Fast turnaround
+            Solar Design
           </span>
 
           <span className="flex items-center gap-2">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F5C63B]/15">
               <Check size={11} className="text-[#F5C63B]" />
             </span>
-            Bid-ready reports
+            Matterport to CAD
           </span>
         </motion.div>
       </motion.div>
